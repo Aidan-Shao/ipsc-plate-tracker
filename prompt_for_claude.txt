@@ -1,0 +1,199 @@
+Build a local Streamlit app for protocol lookup and daily reagent recipe calculation for neutrophil differentiation.
+
+Execution mode:
+- Execute directly with minimal follow-up questions.
+- Do not stop to ask for confirmation unless there is a true blocker or protocol ambiguity that cannot be resolved from the source file.
+- Prioritize a working local app over discussion.
+- Keep scope tight. Do not add extra features beyond the requirements below.
+
+Project location:
+- Source Word file: /Users/kunmingshao/Desktop/four_neutrophil_protocols.docx
+- Project root: /Users/kunmingshao/Desktop
+- Put all output files in: /Users/kunmingshao/Desktop
+
+Source-of-truth rule:
+- First attempt to extract structured protocol content from the Word file.
+- If Word parsing is unstable or lossy, convert the curated protocol content into a local structured file named protocols.json and have the app read from that file.
+- Do not invent any protocol steps, concentrations, reagents, media, or timing.
+- Do not merge protocols.
+- Do not mix protocol logic across papers.
+- If protocol content is ambiguous, you may ask narrowly targeted questions only to confirm protocol details.
+
+Protocols to support:
+1. Cell Reports 2022
+2. STCLTM 2019
+3. iScience 2023
+4. STAR Protocols 2020
+
+Primary purpose:
+This is a protocol execution assistant, not a biological prediction tool.
+I want to quickly determine what reagent(s) need to be added on a selected differentiation day/stage, and calculate how to prepare the medium from stock concentrations.
+
+Framework and technical constraints:
+- Use Streamlit only.
+- No frontend framework beyond Streamlit.
+- No database.
+- No cloud dependency required for core use.
+- No web scraping or online paper fetching.
+- Keep all data and computation local.
+- Do not build a differentiation outcome predictor.
+- Do not estimate biological efficiency or maturity changes.
+- Do not add user auth, accounts, or deployment logic.
+
+Core UI flow:
+1. Select protocol first.
+2. Select differentiation day/stage/event for that protocol.
+3. Only allow selection of executable preparation events:
+   - if that day/stage does not require media prep or reagent addition, it must be hidden or disabled.
+4. Show exact additives required for that selected day/stage.
+5. User enters stock concentration for each reagent used that day.
+6. User selects number of wells or manually enters final total culture volume.
+7. App calculates recipe immediately.
+
+Important modeling rule:
+- Do not force every protocol into literal day-by-day if the original protocol is stage-based or event-based.
+- Represent selectable units as executable preparation events, labeled with day and/or stage as appropriate.
+- Calculation must always be based on the selected protocol plus the selected day/stage/event.
+
+24-well plate assumptions:
+- Default format is 24-well plate.
+- Default per-well total final volume = 500 μL.
+- Default input mode should be number of wells.
+- Total final volume auto-calculates as wells × 500 μL.
+- Also allow manual override of total final volume.
+- Add optional overage percentage field, default 10%.
+
+Required app behavior:
+A. Protocol/day lookup
+- After protocol selection, show only valid selectable preparation days/stages/events for that protocol.
+- Display concise daily summary:
+  - protocol name
+  - paper title
+  - selected day/stage/event
+  - base medium
+  - additives required today
+  - target final concentration for each additive
+  - short note if relevant
+
+B. Daily recipe calculator
+For each additive required that day:
+- user inputs stock concentration
+- user chooses stock unit
+- app converts units safely and correctly
+
+Minimum supported units:
+- ng/mL
+- μg/mL
+- mg/mL
+- μM
+- mM
+- M
+- nM
+
+If reasonable and simple, also support:
+- μL/mL style display where relevant
+- mmol/L synonyms if helpful
+
+Calculation rules:
+- Use C1V1 = C2V2 where applicable.
+- Final total volume is the final culture volume after all additives are included.
+- Base medium volume = final total volume - sum of all reagent stock volumes.
+- Support multiple additives in the same final medium.
+- Display stock addition volumes in μL, and medium volume in both μL and mL when useful.
+
+C. Validation and safeguards
+- Reject missing required stock inputs.
+- Reject zero or negative concentrations/volumes.
+- Reject impossible direct dilutions.
+- Warn when stock concentration is lower than target final concentration and direct preparation is not feasible.
+- Prevent negative remaining base medium volume.
+- Prevent total additive volume from exceeding final target volume.
+- Warn when pipetting volume is impractically small.
+- Unit conversion must be correct.
+
+D. Output
+Show:
+1. Selected protocol/day summary
+2. Reagent calculation table with:
+   - reagent
+   - target final concentration
+   - stock concentration entered
+   - stock unit
+   - calculated stock volume to add
+   - notes/warnings
+3. Base medium remaining volume
+4. Final total volume
+5. Plain-language bench instruction block, for example:
+   “To prepare X mL total medium for Day/Stage Y of Protocol Z, add:
+   - A μL of reagent 1 stock
+   - B μL of reagent 2 stock
+   - C mL of base medium”
+
+Bench usability:
+- Include a compact “Today’s Recipe” mode optimized for bench-side use.
+- Minimize clicks.
+- Include quick search/jump by protocol, day/stage, or reagent name.
+- Keep the main screen clean and practical.
+
+Gemini verification panel:
+- Add an optional settings/input panel for Gemini API use.
+- Include input boxes for Gemini API key and model name/config.
+- Use this only as an optional secondary verification/check pathway for calculation review or unit-conversion sanity checking.
+- The core app must still work fully without Gemini.
+- Clearly separate local calculation from any Gemini-assisted check.
+- Do not make Gemini required for core functionality.
+
+Deliverables required:
+- /Users/kunmingshao/Desktop/app.py
+- /Users/kunmingshao/Desktop/protocols.json
+- /Users/kunmingshao/Desktop/requirements.txt
+- /Users/kunmingshao/Desktop/README.md
+- /Users/kunmingshao/Desktop/AGENTS.md
+
+Implementation guidance:
+- Use a clean internal data model.
+- Keep protocol content separate and structured.
+- Do not hardcode business logic across scattered UI code.
+- Make it easy to add another protocol later.
+- Comment code clearly.
+
+README requirements:
+Include:
+- install steps
+- run command
+- file structure
+- where protocol data are stored
+- how protocol events are modeled
+- how to add a new protocol
+- note that the app is for protocol lookup + recipe calculation only, not biological prediction
+- any assumptions made during Word parsing
+
+AGENTS.md requirements:
+Write concise project rules for future agent runs:
+- protocol data are source-constrained
+- no invented steps
+- no cross-protocol mixing
+- default 24-well, 500 μL per well
+- event-based selectable preparation logic
+- local-first calculation
+- Streamlit-only scope unless explicitly changed
+
+Acceptance checklist:
+Before stopping, verify all of the following:
+- app launches successfully
+- all 4 protocols are separately selectable
+- non-addition days/stages are not selectable
+- user must select protocol and day/stage before concentration calculation
+- stock input supports multiple common concentration units
+- app calculates per-reagent stock volume correctly
+- app calculates remaining base medium volume correctly
+- app never returns negative remaining volume
+- unit conversion is correct
+- plain-language recipe block is generated
+- Gemini settings panel exists but app works without Gemini
+- README and AGENTS.md are present and useful
+
+Final instruction:
+Build the app directly, minimize follow-up questions, keep context usage efficient, and prefer a working robust implementation over a long explanation.
+
+When completely finished, run: openclaw system event --text "Done: Built Neutrophil protocol Streamlit app on Desktop" --mode now

@@ -1,0 +1,7 @@
+streamlit>=1.50
+pandas>=2.0
+requests>=2.31
+msal>=1.31
+pyobjc-core>=12.2
+pyobjc-framework-Cocoa>=12.2
+pyobjc-framework-EventKit>=12.2

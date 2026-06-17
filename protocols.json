@@ -1,0 +1,1297 @@
+{
+  "source_word_file": "/Users/kunmingshao/Desktop/four_neutrophil_protocols.docx",
+  "source_notes": "Structured from the four protocol summary tables in the source DOCX. Event rows are preserved per paper and not merged.",
+  "protocols": [
+    {
+      "protocol_id": "cell_reports_2022",
+      "protocol_name": "Cell Reports 2022",
+      "paper_title": "Engineering chimeric antigen receptor neutrophils from human pluripotent stem cells for targeted cancer immunotherapy",
+      "journal": "Cell Reports",
+      "year": 2022,
+      "doi": "10.1016/j.celrep.2022.111128",
+      "link": "https://www.cell.com/cell-reports/fulltext/S2211-1247(22)00934-2",
+      "events": [
+        {
+          "event_id": "day_minus1_seed",
+          "timepoint": "Day -1",
+          "event_label": "Seed hPSCs on 24-well plate",
+          "selectable": true,
+          "base_medium": "mTeSR Plus",
+          "raw_added_factors": "Y-27632 5 μM",
+          "additives": [
+            {
+              "name": "Y-27632",
+              "target_value": 5.0,
+              "target_unit": "μM"
+            }
+          ],
+          "operation": "Dissociate hPSCs with 0.5 mM EDTA and seed on iMatrix 511-coated 24-well plate in mTeSR Plus + Y-27632 for 24 h.",
+          "note": "Initial seeding event.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": -1,
+            "offset_day_end": -1,
+            "repeat_every_days": null,
+            "repeat_until_day": -1,
+            "action_required": true,
+            "action_kind": "plate_setup",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day0_chir",
+          "timepoint": "Day 0",
+          "event_label": "Mesoderm induction medium switch",
+          "selectable": true,
+          "base_medium": "DMEM",
+          "raw_added_factors": "CHIR99021 6 μM",
+          "additives": [
+            {
+              "name": "CHIR99021",
+              "target_value": 6.0,
+              "target_unit": "μM"
+            }
+          ],
+          "operation": "Switch to DMEM + ascorbic acid 100 μg/mL + CHIR99021.",
+          "note": "Ascorbic acid is part of the medium description in this event line.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 0,
+            "offset_day_end": 0,
+            "repeat_every_days": null,
+            "repeat_until_day": 0,
+            "action_required": true,
+            "action_kind": "switch",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day1_4_basal",
+          "timepoint": "Day 1-4",
+          "event_label": "Culture in LaSR basal medium",
+          "selectable": false,
+          "base_medium": "LaSR basal medium",
+          "raw_added_factors": "None added",
+          "additives": [],
+          "operation": "Culture in LaSR basal medium.",
+          "note": "No additive listed.",
+          "schedule": {
+            "schedule_type": "informational_only",
+            "offset_day_start": 1,
+            "offset_day_end": 4,
+            "repeat_every_days": null,
+            "repeat_until_day": 4,
+            "action_required": false,
+            "action_kind": "informational",
+            "calendar_default": false,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day2_4_vegf_female",
+          "timepoint": "Day 2-4",
+          "event_label": "Female hPSC lines: VEGF supplementation",
+          "selectable": true,
+          "base_medium": "LaSR basal medium",
+          "raw_added_factors": "VEGF 50 ng/mL (female hPSC lines only)",
+          "additives": [
+            {
+              "name": "VEGF",
+              "target_value": 50.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Applied only for female hPSC lines.",
+          "note": "Branch condition in source table: female hPSC lines only.",
+          "schedule": {
+            "schedule_type": "manual_review",
+            "offset_day_start": 2,
+            "offset_day_end": 4,
+            "repeat_every_days": null,
+            "repeat_until_day": 4,
+            "action_required": true,
+            "action_kind": "supplement",
+            "calendar_default": true,
+            "branch_condition": "female_hpsc_lines_only",
+            "manual_review_reason": "Source indicates a Day 2-4 branch-specific supplement but does not explicitly define exact execution cadence."
+          }
+        },
+        {
+          "event_id": "day4_stemlineii_switch",
+          "timepoint": "Day 4",
+          "event_label": "Switch to Stemline II with hematopoietic factors",
+          "selectable": true,
+          "base_medium": "Stemline II",
+          "raw_added_factors": "SB431542 10 μM; SCF 25 ng/mL; FLT3L 25 ng/mL",
+          "additives": [
+            {
+              "name": "SB431542",
+              "target_value": 10.0,
+              "target_unit": "μM"
+            },
+            {
+              "name": "SCF",
+              "target_value": 25.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "FLT3L",
+              "target_value": 25.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Switch to Stemline II medium.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 4,
+            "offset_day_end": 4,
+            "repeat_every_days": null,
+            "repeat_until_day": 4,
+            "action_required": true,
+            "action_kind": "switch",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day6_stemlineii_continue",
+          "timepoint": "Day 6",
+          "event_label": "Continue Stemline II without SB431542",
+          "selectable": true,
+          "base_medium": "Stemline II",
+          "raw_added_factors": "SCF 50 ng/mL; FLT3L 50 ng/mL",
+          "additives": [
+            {
+              "name": "SCF",
+              "target_value": 50.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "FLT3L",
+              "target_value": 50.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Remove SB431542-containing medium; continue in Stemline II.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 6,
+            "offset_day_end": 6,
+            "repeat_every_days": null,
+            "repeat_until_day": 6,
+            "action_required": true,
+            "action_kind": "switch",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day9_half_change",
+          "timepoint": "Day 9",
+          "event_label": "Half-medium change with GM-CSF",
+          "selectable": true,
+          "base_medium": "Stemline II",
+          "raw_added_factors": "SCF 50 ng/mL; FLT3L 50 ng/mL; GM-CSF 25 ng/mL",
+          "additives": [
+            {
+              "name": "SCF",
+              "target_value": 50.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "FLT3L",
+              "target_value": 50.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "GM-CSF",
+              "target_value": 25.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Half-medium change: remove half supernatant and add 0.5 mL fresh Stemline II containing the listed factors.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 9,
+            "offset_day_end": 9,
+            "repeat_every_days": null,
+            "repeat_until_day": 9,
+            "action_required": true,
+            "action_kind": "half_change",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day12_half_change",
+          "timepoint": "Day 12",
+          "event_label": "Repeat half-medium change",
+          "selectable": true,
+          "base_medium": "Stemline II",
+          "raw_added_factors": "SCF 50 ng/mL; FLT3L 50 ng/mL; GM-CSF 25 ng/mL",
+          "additives": [
+            {
+              "name": "SCF",
+              "target_value": 50.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "FLT3L",
+              "target_value": 50.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "GM-CSF",
+              "target_value": 25.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Repeat half-medium change with fresh Stemline II containing the listed factors.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 12,
+            "offset_day_end": 12,
+            "repeat_every_days": null,
+            "repeat_until_day": 12,
+            "action_required": true,
+            "action_kind": "half_change",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day15_terminal_switch",
+          "timepoint": "Day 15",
+          "event_label": "Transfer to terminal neutrophil differentiation medium",
+          "selectable": true,
+          "base_medium": "Stemline II + 1× GlutaMAX",
+          "raw_added_factors": "G-CSF 150 ng/mL; AM580 2.5 μM",
+          "additives": [
+            {
+              "name": "G-CSF",
+              "target_value": 150.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "AM580",
+              "target_value": 2.5,
+              "target_unit": "μM"
+            }
+          ],
+          "operation": "Collect floating cells, filter, and transfer to terminal neutrophil differentiation medium: Stemline II + 1× GlutaMAX.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 15,
+            "offset_day_end": 15,
+            "repeat_every_days": null,
+            "repeat_until_day": 15,
+            "action_required": true,
+            "action_kind": "transfer",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day15_onward_maintenance",
+          "timepoint": "Day 15 onward",
+          "event_label": "Maintenance half-medium change every 3 days",
+          "selectable": true,
+          "base_medium": "Stemline II + 1× GlutaMAX",
+          "raw_added_factors": "G-CSF 150 ng/mL; AM580 2.5 μM",
+          "additives": [
+            {
+              "name": "G-CSF",
+              "target_value": 150.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "AM580",
+              "target_value": 2.5,
+              "target_unit": "μM"
+            }
+          ],
+          "operation": "Half-medium change every 3 days in Stemline II + 1× GlutaMAX.",
+          "schedule": {
+            "schedule_type": "repeat_from_day",
+            "offset_day_start": 15,
+            "offset_day_end": null,
+            "repeat_every_days": 3,
+            "repeat_until_day": null,
+            "action_required": true,
+            "action_kind": "half_change",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day21_harvest",
+          "timepoint": "Day 21 onward",
+          "event_label": "Harvest mature neutrophils",
+          "selectable": false,
+          "base_medium": "Not specified (harvest step)",
+          "raw_added_factors": "None added",
+          "additives": [],
+          "operation": "Harvest mature neutrophils for downstream analysis.",
+          "note": "No additive listed.",
+          "schedule": {
+            "schedule_type": "manual_review",
+            "offset_day_start": 21,
+            "offset_day_end": null,
+            "repeat_every_days": null,
+            "repeat_until_day": null,
+            "action_required": true,
+            "action_kind": "harvest",
+            "calendar_default": true,
+            "branch_condition": null,
+            "manual_review_reason": "Source says harvest from Day 21 onward but does not specify whether the app should schedule one harvest reminder or repeated harvests."
+          }
+        }
+      ]
+    },
+    {
+      "protocol_id": "stcltm_2019",
+      "protocol_name": "STCLTM 2019",
+      "paper_title": "Neutrophils Derived from Genetically Modified Human Induced Pluripotent Stem Cells Circulate and Phagocytose Bacteria In Vivo",
+      "journal": "STEM CELLS Translational Medicine",
+      "year": 2019,
+      "doi": "10.1002/sctm.18-0255",
+      "link": "https://academic.oup.com/stcltm/article/8/6/557/6403906",
+      "events": [
+        {
+          "event_id": "day0_3_eb",
+          "timepoint": "Day 0-3",
+          "event_label": "Differentiate in EB medium",
+          "selectable": false,
+          "base_medium": "EB medium (DMEM/F12 + 20% FBS + 1% NEAA)",
+          "raw_added_factors": "No exogenous cytokines",
+          "additives": [],
+          "operation": "Differentiate confluent iPSCs in EB medium: DMEM/F12 + 20% FBS + 1% NEAA.",
+          "note": "No additive listed.",
+          "schedule": {
+            "schedule_type": "informational_only",
+            "offset_day_start": 0,
+            "offset_day_end": 3,
+            "repeat_every_days": null,
+            "repeat_until_day": 3,
+            "action_required": false,
+            "action_kind": "informational",
+            "calendar_default": false,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day3_lift_eb",
+          "timepoint": "Day 3",
+          "event_label": "Lift colonies and continue EB culture",
+          "selectable": false,
+          "base_medium": "EB medium (DMEM/F12 + 20% FBS + 1% NEAA)",
+          "raw_added_factors": "No new cytokines",
+          "additives": [],
+          "operation": "Wash; treat with dispase for 5 min; cut and lift colonies; transfer to ultra-low attachment plate and continue in EB medium.",
+          "note": "No additive listed.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 3,
+            "offset_day_end": 3,
+            "repeat_every_days": null,
+            "repeat_until_day": 3,
+            "action_required": true,
+            "action_kind": "transfer",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day7_apel2",
+          "timepoint": "Day 7",
+          "event_label": "Plate EBs in StemDiff APEL2",
+          "selectable": true,
+          "base_medium": "StemDiff APEL2 medium",
+          "raw_added_factors": "IL-3 25 ng/mL; G-CSF 50 ng/mL",
+          "additives": [
+            {
+              "name": "IL-3",
+              "target_value": 25.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "G-CSF",
+              "target_value": 50.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Plate 15-20 EBs per well onto adherent 6-well plates in StemDiff APEL2 medium.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 7,
+            "offset_day_end": 7,
+            "repeat_every_days": null,
+            "repeat_until_day": 7,
+            "action_required": true,
+            "action_kind": "plate_setup",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day7_to_month1_maintenance",
+          "timepoint": "Day 7 to ~1 month",
+          "event_label": "Maintenance differentiation condition",
+          "selectable": true,
+          "base_medium": "StemDiff APEL2 medium",
+          "raw_added_factors": "IL-3 25 ng/mL; G-CSF 50 ng/mL",
+          "additives": [
+            {
+              "name": "IL-3",
+              "target_value": 25.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "G-CSF",
+              "target_value": 50.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Maintain hematopoietic/myeloid/neutrophil differentiation under these conditions.",
+          "schedule": {
+            "schedule_type": "manual_review",
+            "offset_day_start": 7,
+            "offset_day_end": null,
+            "repeat_every_days": null,
+            "repeat_until_day": null,
+            "action_required": true,
+            "action_kind": "maintenance",
+            "calendar_default": true,
+            "branch_condition": null,
+            "manual_review_reason": "Source defines a broad maintenance stage through about 1 month without a specific execution cadence."
+          }
+        },
+        {
+          "event_id": "every3_4_collect",
+          "timepoint": "Every 3-4 days during this stage",
+          "event_label": "Collect released cells",
+          "selectable": false,
+          "base_medium": "StemDiff APEL2 medium",
+          "raw_added_factors": "No new factors beyond culture condition above",
+          "additives": [],
+          "operation": "Collect cells released into the supernatant from attached EBs.",
+          "note": "No new additive listed.",
+          "schedule": {
+            "schedule_type": "manual_review",
+            "offset_day_start": 7,
+            "offset_day_end": null,
+            "repeat_every_days": null,
+            "repeat_until_day": null,
+            "action_required": true,
+            "action_kind": "collection",
+            "calendar_default": true,
+            "branch_condition": null,
+            "manual_review_reason": "Source specifies collection every 3-4 days, which is intentionally not auto-expanded because the cadence is ambiguous."
+          }
+        },
+        {
+          "event_id": "terminal_maturation_5d",
+          "timepoint": "After each collection: terminal maturation for 5 days",
+          "event_label": "Terminal maturation after collection",
+          "selectable": true,
+          "base_medium": "RPMI + 10% FBS",
+          "raw_added_factors": "G-CSF 100 ng/mL",
+          "additives": [
+            {
+              "name": "G-CSF",
+              "target_value": 100.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Culture collected cells in RPMI + 10% FBS + G-CSF for 5 additional days.",
+          "schedule": {
+            "schedule_type": "manual_review",
+            "offset_day_start": null,
+            "offset_day_end": null,
+            "repeat_every_days": null,
+            "repeat_until_day": null,
+            "action_required": true,
+            "action_kind": "maturation",
+            "calendar_default": true,
+            "branch_condition": null,
+            "manual_review_reason": "This step is triggered after each collection event and depends on manual collection timing."
+          }
+        },
+        {
+          "event_id": "akt_branch_pretransduction",
+          "timepoint": "AKT-transduction branch only: 12 h pre-transduction",
+          "event_label": "AKT branch pre-transduction expansion",
+          "selectable": true,
+          "base_medium": "Myeloid expansion medium",
+          "raw_added_factors": "SCF 100 ng/mL; IL-3 10 ng/mL; GM-CSF 10 ng/mL",
+          "additives": [
+            {
+              "name": "SCF",
+              "target_value": 100.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "IL-3",
+              "target_value": 10.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "GM-CSF",
+              "target_value": 10.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Culture sorted CD45+CD34+ progenitors in myeloid expansion medium before transduction.",
+          "note": "Branch condition in source table: AKT-transduction branch only.",
+          "schedule": {
+            "schedule_type": "manual_review",
+            "offset_day_start": null,
+            "offset_day_end": null,
+            "repeat_every_days": null,
+            "repeat_until_day": null,
+            "action_required": true,
+            "action_kind": "expansion",
+            "calendar_default": true,
+            "branch_condition": "akt_transduction_branch",
+            "manual_review_reason": "AKT branch timing is relative to a transduction workflow rather than the main protocol day count."
+          }
+        },
+        {
+          "event_id": "akt_branch_terminal",
+          "timepoint": "AKT-transduction branch only: post-sort terminal maturation for 5 days",
+          "event_label": "AKT branch post-sort terminal maturation",
+          "selectable": true,
+          "base_medium": "Neutrophil maturation medium",
+          "raw_added_factors": "G-CSF 50 ng/mL",
+          "additives": [
+            {
+              "name": "G-CSF",
+              "target_value": 50.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "After 48 h, sort CD45+CD90.1+ cells and differentiate in neutrophil maturation medium.",
+          "note": "Branch condition in source table: AKT-transduction branch only.",
+          "schedule": {
+            "schedule_type": "manual_review",
+            "offset_day_start": null,
+            "offset_day_end": null,
+            "repeat_every_days": null,
+            "repeat_until_day": null,
+            "action_required": true,
+            "action_kind": "maturation",
+            "calendar_default": true,
+            "branch_condition": "akt_transduction_branch",
+            "manual_review_reason": "AKT branch terminal maturation is relative to post-sort handling rather than the main protocol day count."
+          }
+        }
+      ]
+    },
+    {
+      "protocol_id": "iscience_2023",
+      "protocol_name": "iScience 2023",
+      "paper_title": "GATA1 deletion in human pluripotent stem cells increases differentiation yield and maturity of neutrophils",
+      "journal": "iScience",
+      "year": 2023,
+      "doi": "10.1016/j.isci.2023.107804",
+      "link": "https://www.sciencedirect.com/science/article/pii/S2589004223018813",
+      "events": [
+        {
+          "event_id": "day_minus1_seed",
+          "timepoint": "Day -1",
+          "event_label": "Seed hESC clumps on hematopoietic Matrigel",
+          "selectable": true,
+          "base_medium": "mTeSR Plus",
+          "raw_added_factors": "Y-27632 10 μM",
+          "additives": [
+            {
+              "name": "Y-27632",
+              "target_value": 10.0,
+              "target_unit": "μM"
+            }
+          ],
+          "operation": "Dissociate hESCs with ReLeSR into 100-300 μm clumps and seed at 6 × 10^4 cells per 6 cm dish on hematopoietic Matrigel in mTeSR Plus + Y-27632.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": -1,
+            "offset_day_end": -1,
+            "repeat_every_days": null,
+            "repeat_until_day": -1,
+            "action_required": true,
+            "action_kind": "plate_setup",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day0_base1_start",
+          "timepoint": "Day 0",
+          "event_label": "Start Base Media 1 induction",
+          "selectable": true,
+          "base_medium": "Base Media 1 (StemPro 34 SFM + 1× GlutaMAX + 0.45 mM aMTG + transferrin 200 μg/mL + L-ascorbic acid 88 μg/mL)",
+          "raw_added_factors": "BMP4 5 ng/mL; VEGF 50 ng/mL; CHIR99021 2 μM",
+          "additives": [
+            {
+              "name": "BMP4",
+              "target_value": 5.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "VEGF",
+              "target_value": 50.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "CHIR99021",
+              "target_value": 2.0,
+              "target_unit": "μM"
+            }
+          ],
+          "operation": "Use Base Media 1: StemPro 34 SFM + 1× GlutaMAX + 0.45 mM aMTG + transferrin 200 μg/mL + L-ascorbic acid 88 μg/mL. Maintain 2 days.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 0,
+            "offset_day_end": 0,
+            "repeat_every_days": null,
+            "repeat_until_day": 0,
+            "action_required": true,
+            "action_kind": "switch",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day2_base1_refresh",
+          "timepoint": "Day 2",
+          "event_label": "Refresh Base Media 1",
+          "selectable": true,
+          "base_medium": "Base Media 1 (StemPro 34 SFM + 1× GlutaMAX + 0.45 mM aMTG + transferrin 200 μg/mL + L-ascorbic acid 88 μg/mL)",
+          "raw_added_factors": "BMP4 5 ng/mL; VEGF 50 ng/mL; bFGF 20 ng/mL",
+          "additives": [
+            {
+              "name": "BMP4",
+              "target_value": 5.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "VEGF",
+              "target_value": 50.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "bFGF",
+              "target_value": 20.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Replace with fresh Base Media 1 containing listed factors.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 2,
+            "offset_day_end": 2,
+            "repeat_every_days": null,
+            "repeat_until_day": 2,
+            "action_required": true,
+            "action_kind": "refresh",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day4_base1_refresh",
+          "timepoint": "Day 4",
+          "event_label": "Late Base Media 1 refresh",
+          "selectable": true,
+          "base_medium": "Base Media 1 (StemPro 34 SFM + 1× GlutaMAX + 0.45 mM aMTG + transferrin 200 μg/mL + L-ascorbic acid 88 μg/mL)",
+          "raw_added_factors": "VEGF 15 ng/mL; bFGF 5 ng/mL",
+          "additives": [
+            {
+              "name": "VEGF",
+              "target_value": 15.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "bFGF",
+              "target_value": 5.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Replace with fresh Base Media 1 containing listed factors.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 4,
+            "offset_day_end": 4,
+            "repeat_every_days": null,
+            "repeat_until_day": 4,
+            "action_required": true,
+            "action_kind": "refresh",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day6_base2_switch",
+          "timepoint": "Day 6",
+          "event_label": "Switch to Base Media 2 full cocktail",
+          "selectable": true,
+          "base_medium": "Base Media 2 (StemPro 34 SFM + 1× GlutaMAX + 0.4 mM aMTG + transferrin 150 μg/mL + L-ascorbic acid 50 μg/mL)",
+          "raw_added_factors": "BMP4 5 ng/mL; bFGF 5 ng/mL; IL-6 10 ng/mL; Flt3L 10 ng/mL; IL-11 5 ng/mL; IGF-1 25 ng/mL; IL-3 30 ng/mL; TPO 30 ng/mL; VEGF 50 ng/mL; SCF 100 ng/mL; SHH 20 ng/mL; Angiotensin II 10 μg/mL",
+          "additives": [
+            {
+              "name": "BMP4",
+              "target_value": 5.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "bFGF",
+              "target_value": 5.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "IL-6",
+              "target_value": 10.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "Flt3L",
+              "target_value": 10.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "IL-11",
+              "target_value": 5.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "IGF-1",
+              "target_value": 25.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "IL-3",
+              "target_value": 30.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "TPO",
+              "target_value": 30.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "VEGF",
+              "target_value": 50.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "SCF",
+              "target_value": 100.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "SHH",
+              "target_value": 20.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "Angiotensin II",
+              "target_value": 10.0,
+              "target_unit": "μg/mL"
+            }
+          ],
+          "operation": "Switch to Base Media 2: StemPro 34 SFM + 1× GlutaMAX + 0.4 mM aMTG + transferrin 150 μg/mL + L-ascorbic acid 50 μg/mL.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 6,
+            "offset_day_end": 6,
+            "repeat_every_days": null,
+            "repeat_until_day": 6,
+            "action_required": true,
+            "action_kind": "switch",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day6_12_base2_maintenance",
+          "timepoint": "Day 6-12",
+          "event_label": "Base Media 2 every-other-day change",
+          "selectable": true,
+          "base_medium": "Base Media 2 (StemPro 34 SFM + 1× GlutaMAX + 0.4 mM aMTG + transferrin 150 μg/mL + L-ascorbic acid 50 μg/mL)",
+          "raw_added_factors": "Same full growth-factor cocktail as Day 6",
+          "additives": [
+            {
+              "name": "BMP4",
+              "target_value": 5.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "bFGF",
+              "target_value": 5.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "IL-6",
+              "target_value": 10.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "Flt3L",
+              "target_value": 10.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "IL-11",
+              "target_value": 5.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "IGF-1",
+              "target_value": 25.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "IL-3",
+              "target_value": 30.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "TPO",
+              "target_value": 30.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "VEGF",
+              "target_value": 50.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "SCF",
+              "target_value": 100.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "SHH",
+              "target_value": 20.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "Angiotensin II",
+              "target_value": 10.0,
+              "target_unit": "μg/mL"
+            }
+          ],
+          "operation": "Change medium every other day. Collect floating cells from old medium, centrifuge at 300 × g for 10 min, resuspend in fresh medium, and return to dish.",
+          "schedule": {
+            "schedule_type": "repeat_within_window",
+            "offset_day_start": 6,
+            "offset_day_end": 12,
+            "repeat_every_days": 2,
+            "repeat_until_day": 12,
+            "action_required": true,
+            "action_kind": "refresh",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day12_maturation_start",
+          "timepoint": "Day 12",
+          "event_label": "Start maturation medium",
+          "selectable": true,
+          "base_medium": "RPMI + 10% FBS + 1 mM sodium pyruvate + 55 μM 2-mercaptoethanol + 25 mM HEPES",
+          "raw_added_factors": "G-CSF 100 ng/mL",
+          "additives": [
+            {
+              "name": "G-CSF",
+              "target_value": 100.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Collect floating cells and transfer to maturation medium: RPMI + 10% FBS + 1 mM sodium pyruvate + 55 μM 2-mercaptoethanol + 25 mM HEPES.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 12,
+            "offset_day_end": 12,
+            "repeat_every_days": null,
+            "repeat_until_day": 12,
+            "action_required": true,
+            "action_kind": "transfer",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day12_18_maturation_maintain",
+          "timepoint": "Day 12-18",
+          "event_label": "Maturation medium every-other-day change",
+          "selectable": true,
+          "base_medium": "RPMI + 10% FBS + 1 mM sodium pyruvate + 55 μM 2-mercaptoethanol + 25 mM HEPES",
+          "raw_added_factors": "G-CSF 100 ng/mL",
+          "additives": [
+            {
+              "name": "G-CSF",
+              "target_value": 100.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Change maturation medium every other day.",
+          "schedule": {
+            "schedule_type": "repeat_within_window",
+            "offset_day_start": 12,
+            "offset_day_end": 18,
+            "repeat_every_days": 2,
+            "repeat_until_day": 18,
+            "action_required": true,
+            "action_kind": "refresh",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day18_remove_gcsf",
+          "timepoint": "Day 18",
+          "event_label": "24 h culture without G-CSF",
+          "selectable": false,
+          "base_medium": "Maturation medium (without G-CSF)",
+          "raw_added_factors": "Remove G-CSF",
+          "additives": [],
+          "operation": "Culture 24 h without G-CSF to avoid acute stimulation effects before assays.",
+          "note": "No additive listed; this is a withdrawal step.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 18,
+            "offset_day_end": 18,
+            "repeat_every_days": null,
+            "repeat_until_day": 18,
+            "action_required": true,
+            "action_kind": "withdrawal",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day19_harvest",
+          "timepoint": "Day 19",
+          "event_label": "Harvest cells",
+          "selectable": false,
+          "base_medium": "Not specified (harvest step)",
+          "raw_added_factors": "None added",
+          "additives": [],
+          "operation": "Harvest cells; filter through 15 μm filter before analysis.",
+          "note": "No additive listed.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 19,
+            "offset_day_end": 19,
+            "repeat_every_days": null,
+            "repeat_until_day": 19,
+            "action_required": true,
+            "action_kind": "harvest",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        }
+      ]
+    },
+    {
+      "protocol_id": "star_protocols_2020",
+      "protocol_name": "STAR Protocols 2020",
+      "paper_title": "Generation of Human Neutrophils from Induced Pluripotent Stem Cells in Chemically Defined Conditions Using ETV2 Modified mRNA",
+      "journal": "STAR Protocols",
+      "year": 2020,
+      "doi": "10.1016/j.xpro.2020.100075",
+      "link": "https://www.cell.com/star-protocols/fulltext/S2666-1667(20)30062-9",
+      "events": [
+        {
+          "event_id": "day0_plating_transfection",
+          "timepoint": "Day 0",
+          "event_label": "Plate hiPSCs and ETV2 transfection setup",
+          "selectable": true,
+          "base_medium": "TeSR-E8 complete medium",
+          "raw_added_factors": "ROCK inhibitor 10 μM; ETV2 mmRNA 200 ng per well during transfection",
+          "additives": [
+            {
+              "name": "ROCK inhibitor",
+              "target_value": 10.0,
+              "target_unit": "μM"
+            }
+          ],
+          "fixed_dose_additives": [
+            {
+              "name": "ETV2 mmRNA",
+              "dose_value": 200.0,
+              "dose_unit": "ng per well",
+              "context": "during transfection"
+            }
+          ],
+          "operation": "Plate single hiPSCs at 2 × 10^5 cells/well in 6-well plate with 2 mL TeSR-E8 complete medium + ROCK inhibitor. After 30 min, transfect with ETV2 mmRNA using 100 μL TeSR-E8 + 0.4 μL TransIT + 0.4 μL mRNA boost reagent.",
+          "note": "ETV2 mmRNA is recorded as a fixed per-well dose in the source table, not a final medium concentration.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 0,
+            "offset_day_end": 0,
+            "repeat_every_days": null,
+            "repeat_until_day": 0,
+            "action_required": true,
+            "action_kind": "plate_setup",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day1_he_medium",
+          "timepoint": "Day 1",
+          "event_label": "Switch to hemogenic endothelium medium",
+          "selectable": true,
+          "base_medium": "Hemogenic endothelium medium (StemLine II)",
+          "raw_added_factors": "FGF2 20 ng/mL",
+          "additives": [
+            {
+              "name": "FGF2",
+              "target_value": 20.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Switch to 2 mL hemogenic endothelium medium: StemLine II + FGF2.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 1,
+            "offset_day_end": 1,
+            "repeat_every_days": null,
+            "repeat_until_day": 1,
+            "action_required": true,
+            "action_kind": "switch",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day2_he_refresh",
+          "timepoint": "Day 2",
+          "event_label": "Refresh hemogenic endothelium medium",
+          "selectable": true,
+          "base_medium": "Hemogenic endothelium medium (StemLine II)",
+          "raw_added_factors": "FGF2 20 ng/mL",
+          "additives": [
+            {
+              "name": "FGF2",
+              "target_value": 20.0,
+              "target_unit": "ng/mL"
+            }
+          ],
+          "operation": "Replace with fresh hemogenic endothelium medium.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 2,
+            "offset_day_end": 2,
+            "repeat_every_days": null,
+            "repeat_until_day": 2,
+            "action_required": true,
+            "action_kind": "refresh",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day3_hd_switch",
+          "timepoint": "Day 3",
+          "event_label": "Switch to hematopoietic differentiation medium",
+          "selectable": true,
+          "base_medium": "Hematopoietic differentiation medium (StemLine II)",
+          "raw_added_factors": "FGF2 20 ng/mL; GM-CSF 25 ng/mL; UM171 50 nM",
+          "additives": [
+            {
+              "name": "FGF2",
+              "target_value": 20.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "GM-CSF",
+              "target_value": 25.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "UM171",
+              "target_value": 50.0,
+              "target_unit": "nM"
+            }
+          ],
+          "operation": "Switch to 2 mL hematopoietic differentiation medium: StemLine II + listed factors.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 3,
+            "offset_day_end": 3,
+            "repeat_every_days": null,
+            "repeat_until_day": 3,
+            "action_required": true,
+            "action_kind": "switch",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day5_hd_topup",
+          "timepoint": "Day 5",
+          "event_label": "Add fresh hematopoietic differentiation medium",
+          "selectable": true,
+          "base_medium": "Hematopoietic differentiation medium (StemLine II)",
+          "raw_added_factors": "FGF2 20 ng/mL; GM-CSF 25 ng/mL; UM171 50 nM",
+          "additives": [
+            {
+              "name": "FGF2",
+              "target_value": 20.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "GM-CSF",
+              "target_value": 25.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "UM171",
+              "target_value": 50.0,
+              "target_unit": "nM"
+            }
+          ],
+          "operation": "Add 1 mL fresh hematopoietic differentiation medium on top of existing culture.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 5,
+            "offset_day_end": 5,
+            "repeat_every_days": null,
+            "repeat_until_day": 5,
+            "action_required": true,
+            "action_kind": "top_up",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day7_hd_topup",
+          "timepoint": "Day 7",
+          "event_label": "Second hematopoietic differentiation medium top-up",
+          "selectable": true,
+          "base_medium": "Hematopoietic differentiation medium (StemLine II)",
+          "raw_added_factors": "FGF2 20 ng/mL; GM-CSF 25 ng/mL; UM171 50 nM",
+          "additives": [
+            {
+              "name": "FGF2",
+              "target_value": 20.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "GM-CSF",
+              "target_value": 25.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "UM171",
+              "target_value": 50.0,
+              "target_unit": "nM"
+            }
+          ],
+          "operation": "Add 1 mL fresh hematopoietic differentiation medium on top of existing culture.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 7,
+            "offset_day_end": 7,
+            "repeat_every_days": null,
+            "repeat_until_day": 7,
+            "action_required": true,
+            "action_kind": "top_up",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day9_neutrophil_switch",
+          "timepoint": "Day 9",
+          "event_label": "Switch to neutrophil differentiation medium",
+          "selectable": true,
+          "base_medium": "Neutrophil differentiation medium (StemSpan H3000 + 1× GlutaMAX-I + 0.2% EX-CYTE)",
+          "raw_added_factors": "G-CSF 150 ng/mL; Am580 2.5 μM",
+          "additives": [
+            {
+              "name": "G-CSF",
+              "target_value": 150.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "Am580",
+              "target_value": 2.5,
+              "target_unit": "μM"
+            }
+          ],
+          "operation": "Collect floating myeloid progenitors, wash, and reseed 5 × 10^5 cells/well into 4 mL neutrophil differentiation medium: StemSpan H3000 + 1× GlutaMAX-I + 0.2% EX-CYTE + listed factors.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 9,
+            "offset_day_end": 9,
+            "repeat_every_days": null,
+            "repeat_until_day": 9,
+            "action_required": true,
+            "action_kind": "transfer",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day13_neutrophil_topup",
+          "timepoint": "Day 13",
+          "event_label": "Top-up neutrophil differentiation medium",
+          "selectable": true,
+          "base_medium": "Neutrophil differentiation medium (StemSpan H3000 + 1× GlutaMAX-I + 0.2% EX-CYTE)",
+          "raw_added_factors": "G-CSF 150 ng/mL; Am580 2.5 μM",
+          "additives": [
+            {
+              "name": "G-CSF",
+              "target_value": 150.0,
+              "target_unit": "ng/mL"
+            },
+            {
+              "name": "Am580",
+              "target_value": 2.5,
+              "target_unit": "μM"
+            }
+          ],
+          "operation": "Add 2 mL fresh neutrophil differentiation medium.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 13,
+            "offset_day_end": 13,
+            "repeat_every_days": null,
+            "repeat_until_day": 13,
+            "action_required": true,
+            "action_kind": "top_up",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        },
+        {
+          "event_id": "day17_collection",
+          "timepoint": "Day 17",
+          "event_label": "Collect terminally differentiated neutrophils",
+          "selectable": false,
+          "base_medium": "Not specified (collection step)",
+          "raw_added_factors": "None added",
+          "additives": [],
+          "operation": "Collect terminally differentiated neutrophils from supernatant after 8 days of maturation.",
+          "note": "No additive listed.",
+          "schedule": {
+            "schedule_type": "single_day",
+            "offset_day_start": 17,
+            "offset_day_end": 17,
+            "repeat_every_days": null,
+            "repeat_until_day": 17,
+            "action_required": true,
+            "action_kind": "harvest",
+            "calendar_default": true,
+            "branch_condition": null
+          }
+        }
+      ]
+    }
+  ]
+}
